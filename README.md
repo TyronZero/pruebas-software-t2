@@ -29,6 +29,8 @@ Los archivos `.gitkeep` solo mantienen visibles las carpetas vacías. Se pueden 
 3. Si una de las dos partes ya entró a `main`, quien siga trabajando actualiza su rama con `main` y vuelve a ejecutar las pruebas antes de incorporarla. Así se detectan posibles conflictos a tiempo.
 4. **Américo espera a que las pruebas web y API estén en `main`.** Entonces crea su trabajo en la rama `americo-evidencias`, ejecuta el proyecto completo, prepara capturas y video, y abre su propia solicitud de incorporación.
 
+Para subir cambios a las ramas de este repositorio, Jhaser debe agregar a los compañeros como colaboradores en GitHub con permiso de escritura. Si aún no tienen ese permiso, pueden hacer una copia del repositorio en su cuenta (fork) y enviar desde allí su pull request.
+
 Para empezar, clonar el repositorio y entrar a la rama asignada:
 
 ```bash
@@ -36,6 +38,15 @@ git clone https://github.com/TyronZero/pruebas-software-t2.git
 cd pruebas-software-t2
 git switch --track origin/sunming-web    # Sunming
 # git switch --track origin/jonathan-api  # Jonathan, en lugar de la línea anterior
+```
+
+Después de guardar sus cambios, cada uno hace un commit y sube su rama con `git push origin HEAD`. Américo crea su rama **después** de que Jhaser haya incorporado las dos pruebas:
+
+```bash
+git switch main
+git pull origin main
+git switch -c americo-evidencias
+git push -u origin HEAD
 ```
 
 Antes de pedir que se incorpore una rama, ejecutar `./mvnw clean verify`. Si `main` cambió mientras se trabajaba:
