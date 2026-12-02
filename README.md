@@ -6,7 +6,7 @@ Proyecto del curso **Pruebas de Software (DCGS12424)** de Cibertec. Aquí reunir
 
 | Punto | Responsable | Trabajo |
 | --- | --- | --- |
-| 1 | [tyronzero](https://github.com/tyronzero) | Preparar el proyecto Maven, agregar las herramientas necesarias y mantener este repositorio público. |
+| 1 | [Jhaser](https://github.com/TyronZero) | Preparar el proyecto Maven, agregar las herramientas necesarias y mantener este repositorio público. |
 | 2 | Sunming | Crear la prueba web: abrir una página pública, leer su título, comprobar que contiene el texto esperado, mostrar el resultado en consola y cerrar el navegador. |
 | 3 | Jonathan | Crear la prueba de API: hacer una petición GET, comprobar que responde con código 200 y que no llega vacía. Incluir el archivo `.feature`, los pasos de Cucumber y el TestRunner de Serenity. |
 | 4 y video | Américo | Ejecutar las pruebas, comprobar el reporte de Serenity, tomar las capturas y grabar el video de demostración. |
