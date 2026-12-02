@@ -22,6 +22,33 @@ evidencias/                              Capturas para la entrega
 
 Los archivos `.gitkeep` solo mantienen visibles las carpetas vacías. Se pueden borrar cuando ya haya archivos de pruebas en ellas.
 
+## Orden de trabajo y ramas
+
+1. **Sunming y Jonathan empiezan ahora, en paralelo.** Cada uno trabaja desde la versión actual de `main`, sin esperar al otro. Sunming usa la rama `sunming-web` y Jonathan usa `jonathan-api`.
+2. Cada uno sube sus cambios a su rama y abre una **solicitud de incorporación (pull request)** hacia `main`. Jhaser revisa el trabajo y lo incorpora. No se suben cambios directamente a `main`.
+3. Si una de las dos partes ya entró a `main`, quien siga trabajando actualiza su rama con `main` y vuelve a ejecutar las pruebas antes de incorporarla. Así se detectan posibles conflictos a tiempo.
+4. **Américo espera a que las pruebas web y API estén en `main`.** Entonces crea su trabajo en la rama `americo-evidencias`, ejecuta el proyecto completo, prepara capturas y video, y abre su propia solicitud de incorporación.
+
+Para empezar, clonar el repositorio y entrar a la rama asignada:
+
+```bash
+git clone https://github.com/TyronZero/pruebas-software-t2.git
+cd pruebas-software-t2
+git switch --track origin/sunming-web    # Sunming
+# git switch --track origin/jonathan-api  # Jonathan, en lugar de la línea anterior
+```
+
+Antes de pedir que se incorpore una rama, ejecutar `./mvnw clean verify`. Si `main` cambió mientras se trabajaba:
+
+```bash
+git fetch origin
+git merge origin/main
+./mvnw clean verify
+git push origin HEAD
+```
+
+Si Git muestra un conflicto, hay que resolverlo en los archivos señalados y volver a ejecutar las pruebas. Trabajar en ramas distintas reduce los conflictos, pero no los elimina por completo.
+
 ## Cómo ejecutar el proyecto
 
 Se necesita **Java 17 o superior**, un navegador Chrome o Firefox y conexión a internet. Desde la carpeta del proyecto, ejecutar:
