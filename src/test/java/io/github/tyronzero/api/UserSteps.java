@@ -8,27 +8,27 @@ import io.restassured.response.Response;
 
 import java.util.List;
 
-import static io.restassured.RestAssured.baseURI;
-import static io.restassured.RestAssured.given;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
+import static net.serenitybdd.rest.SerenityRest.given;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 
 public class UserSteps {
+    private String baseUri;
     private Response response;
 
     @Given("que consumo el servicio de usuarios")
     public void queConsumoElServicioDeUsuarios() {
-        baseURI = "https://jsonplaceholder.typicode.com";
+        baseUri = "https://jsonplaceholder.typicode.com";
     }
     @When("realizo una petición GET")
     public void realizoUnaPeticionGet() {
         response = given()
+                .baseUri(baseUri)
                 .when()
                 .get("/users");
         System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("Cantidad de usuarios: " + response.jsonPath().getList("$").size());
     }
 
     @Then("el código de respuesta debe ser {int}")
@@ -41,5 +41,6 @@ public class UserSteps {
         List<?> usuarios = response.jsonPath().getList("$");
         assertNotNull(usuarios);
         assertFalse(usuarios.isEmpty());
+        System.out.println("Cantidad de usuarios: " + usuarios.size());
     }
 }

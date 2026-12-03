@@ -19,13 +19,21 @@ public class ValidadorTituloWeb {
     public ValidadorTituloWeb(boolean headless) {
         this.headless = headless;
     }
+
+    public ValidadorTituloWeb(WebDriver driver) {
+        this.headless = false;
+        this.driver = driver;
+    }
+
     public void abrirPagina(String url) {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--start-maximized", "--remote-allow-origins=*");
-        if (headless) {
-            options.addArguments("--headless=new");
+        if (driver == null) {
+            ChromeOptions options = new ChromeOptions();
+            options.addArguments("--start-maximized", "--remote-allow-origins=*");
+            if (headless) {
+                options.addArguments("--headless=new");
+            }
+            driver = new ChromeDriver(options);
         }
-        driver = new ChromeDriver(options);
         driver.get(url);
     }
 
