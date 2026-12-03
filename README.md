@@ -98,6 +98,13 @@ Chrome debe estar instalado también en este modo. Selenium administra su contro
 
 ## Entrega
 
-En Blackboard hay que subir el documento de Word del examen con las respuestas y capturas, además de un ZIP del proyecto. Las capturas deben mostrar las pruebas aprobadas en la consola y el reporte de Serenity abierto. Américo agregará el enlace del video cuando esté listo.
+En Blackboard hay que subir el documento de Word del examen con las respuestas y capturas, además de un ZIP del proyecto. Las capturas deben mostrar las pruebas aprobadas en la consola y el reporte de Serenity abierto. El [video de ejecución (MP4)](evidencias/09-video-evidencias.mp4) está disponible en la carpeta `evidencias/`.
+
+El video se almacena mediante Git LFS. Para descargarlo después de clonar el repositorio, instalen Git LFS y ejecuten:
+
+```bash
+git lfs install
+git lfs pull
+```
 
 Antes de entregar, revisen que estén la prueba web, la prueba de API, el `.feature`, los pasos de Cucumber, el TestRunner, las capturas y el video. La entrega oficial es en Blackboard; este repositorio lo usamos para trabajar en equipo.
