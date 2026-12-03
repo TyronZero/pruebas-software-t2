@@ -71,13 +71,30 @@ git push -u origin HEAD
 
 ## Ejecutar las pruebas
 
-Se necesita Java 17 o superior, Chrome o Firefox y conexión a internet. Desde la carpeta del proyecto, ejecuten:
+Se necesita Java 17 o superior, Chrome y conexión a internet. Desde la carpeta del proyecto, ejecuten:
 
 ```bash
 ./mvnw clean verify
 ```
 
 En Windows, usen `mvnw.cmd clean verify`. La primera ejecución puede tardar porque Maven descarga las dependencias. El reporte de Serenity queda en `target/site/serenity/index.html`.
+
+Desde PowerShell:
+
+```powershell
+.\mvnw.cmd clean verify
+Invoke-Item .\target\site\serenity\index.html
+```
+
+La ejecución incluye dos escenarios de Cucumber: la consulta GET de usuarios y la validación del título de Google. `TestRunner` utiliza JUnit Platform y registra ambos escenarios en Serenity. La petición y respuesta de la API quedan registradas mediante Serenity Rest; la prueba web utiliza Chrome y genera capturas en el reporte.
+
+Para ejecutar sin abrir una ventana de Chrome:
+
+```powershell
+.\mvnw.cmd clean verify '-Dheadless.mode=true'
+```
+
+Chrome debe estar instalado también en este modo. Selenium administra su controlador automáticamente. Antes de preparar las evidencias, comprueben que ambos escenarios se ejecutaron y aprobaron; no basta con que Maven termine sin errores.
 
 ## Entrega
 
